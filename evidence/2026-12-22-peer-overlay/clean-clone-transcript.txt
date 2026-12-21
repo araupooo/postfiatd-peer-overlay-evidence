@@ -1,0 +1,1355 @@
+$ cp -r <staged pack> /tmp/clean-peer-overlay && cd /tmp/clean-peer-overlay/evidence/2026-12-22-peer-overlay
+$ python3 harness/model.py
+{
+  "cases": [
+    {
+      "actual": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "case": "supported_versions",
+      "expected": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": "XRPL/2.1, XRPL/2.2",
+      "case": "supported_string",
+      "expected": "XRPL/2.1, XRPL/2.2",
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "case": "parse_basic",
+      "expected": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "case": "parse_dedup_sort",
+      "expected": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [],
+      "case": "parse_reject_1x",
+      "expected": [],
+      "pass": true
+    },
+    {
+      "actual": [],
+      "case": "parse_reject_leading_zero_major",
+      "expected": [],
+      "pass": true
+    },
+    {
+      "actual": [],
+      "case": "parse_reject_leading_zero_minor",
+      "expected": [],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          2,
+          0
+        ]
+      ],
+      "case": "parse_minor_zero_ok",
+      "expected": [
+        [
+          2,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          2,
+          2
+        ]
+      ],
+      "case": "parse_reject_garbage_mixed",
+      "expected": [
+        [
+          2,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [],
+      "case": "parse_reject_overflow_uint16",
+      "expected": [],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          65535,
+          65535
+        ]
+      ],
+      "case": "parse_max_uint16",
+      "expected": [
+        [
+          65535,
+          65535
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        2
+      ],
+      "case": "negotiate_highest_common",
+      "expected": [
+        2,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        1
+      ],
+      "case": "negotiate_only_21",
+      "expected": [
+        2,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "actual": null,
+      "case": "negotiate_none",
+      "expected": null,
+      "pass": true
+    },
+    {
+      "actual": null,
+      "case": "negotiate_empty",
+      "expected": null,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "is_supported_22",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "case": "is_supported_20",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": "compr=lz4;ledgerreplay=1;txrr=1;vprr=1;",
+      "case": "features_request_all",
+      "expected": "compr=lz4;ledgerreplay=1;txrr=1;vprr=1;",
+      "pass": true
+    },
+    {
+      "actual": "",
+      "case": "features_request_none",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": "compr=lz4;txrr=1;",
+      "case": "features_request_order",
+      "expected": "compr=lz4;txrr=1;",
+      "pass": true
+    },
+    {
+      "actual": "compr=lz4;txrr=1;",
+      "case": "features_response_intersection",
+      "expected": "compr=lz4;txrr=1;",
+      "pass": true
+    },
+    {
+      "actual": "",
+      "case": "features_response_config_off",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": "",
+      "case": "features_response_peer_missing",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "case": "feature_value_compr_not_one",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "feature_value_token_list",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "case": "feature_value_superstring_rejected",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": null,
+      "case": "feature_missing_header",
+      "expected": null,
+      "pass": true
+    },
+    {
+      "actual": "1",
+      "case": "feature_regex_unanchored",
+      "expected": "1",
+      "pass": true
+    },
+    {
+      "actual": "1e4d524164d72f01a01195a21979aa783a46e59ac52877b180f38ada505b3de8",
+      "case": "shared_value_deterministic",
+      "expected": "1e4d524164d72f01a01195a21979aa783a46e59ac52877b180f38ada505b3de8",
+      "pass": true
+    },
+    {
+      "actual": "1e4d524164d72f01a01195a21979aa783a46e59ac52877b180f38ada505b3de8",
+      "case": "shared_value_symmetric",
+      "expected": "1e4d524164d72f01a01195a21979aa783a46e59ac52877b180f38ada505b3de8",
+      "pass": true
+    },
+    {
+      "actual": null,
+      "case": "shared_value_short_local",
+      "expected": null,
+      "pass": true
+    },
+    {
+      "actual": null,
+      "case": "shared_value_short_peer",
+      "expected": null,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "shared_value_exactly_12_ok",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": null,
+      "case": "shared_value_identical_rejected",
+      "expected": null,
+      "pass": true
+    },
+    {
+      "actual": 64,
+      "case": "shared_value_len_hex",
+      "expected": 64,
+      "pass": true
+    },
+    {
+      "actual": [
+        "Network-Time",
+        "Public-Key",
+        "Session-Signature",
+        "Instance-Cookie"
+      ],
+      "case": "build_headers_minimal",
+      "expected": [
+        "Network-Time",
+        "Public-Key",
+        "Session-Signature",
+        "Instance-Cookie"
+      ],
+      "pass": true
+    },
+    {
+      "actual": 10,
+      "case": "build_headers_full_count",
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "actual": "ok",
+      "case": "verify_ok",
+      "expected": "ok",
+      "pass": true
+    },
+    {
+      "actual": "Invalid server domain",
+      "case": "verify_bad_domain",
+      "expected": "Invalid server domain",
+      "pass": true
+    },
+    {
+      "actual": "Invalid peer network identifier",
+      "case": "verify_nid_junk",
+      "expected": "Invalid peer network identifier",
+      "pass": true
+    },
+    {
+      "actual": "Peer is on a different network",
+      "case": "verify_nid_mismatch",
+      "expected": "Peer is on a different network",
+      "pass": true
+    },
+    {
+      "actual": "ok",
+      "case": "verify_nid_ignored_when_unconfigured",
+      "expected": "ok",
+      "pass": true
+    },
+    {
+      "actual": "Invalid peer clock timestamp",
+      "case": "verify_clock_junk",
+      "expected": "Invalid peer clock timestamp",
+      "pass": true
+    },
+    {
+      "actual": "ok",
+      "case": "verify_clock_exactly_20_ok",
+      "expected": "ok",
+      "pass": true
+    },
+    {
+      "actual": "Peer clock is too far off",
+      "case": "verify_clock_21_rejected",
+      "expected": "Peer clock is too far off",
+      "pass": true
+    },
+    {
+      "actual": "Bad node public key",
+      "case": "verify_pubkey_missing",
+      "expected": "Bad node public key",
+      "pass": true
+    },
+    {
+      "actual": "Unsupported public key type",
+      "case": "verify_pubkey_wrong_type",
+      "expected": "Unsupported public key type",
+      "pass": true
+    },
+    {
+      "actual": "No session signature specified",
+      "case": "verify_sig_missing",
+      "expected": "No session signature specified",
+      "pass": true
+    },
+    {
+      "actual": "Failed to verify session",
+      "case": "verify_sig_bad",
+      "expected": "Failed to verify session",
+      "pass": true
+    },
+    {
+      "actual": "Self connection",
+      "case": "verify_self_connection",
+      "expected": "Self connection",
+      "pass": true
+    },
+    {
+      "actual": "ok",
+      "case": "verify_local_ip_mismatch_private_ignored",
+      "expected": "ok",
+      "pass": true
+    },
+    {
+      "actual": "Incorrect Local-IP",
+      "case": "verify_local_ip_mismatch_public",
+      "expected": "Incorrect Local-IP",
+      "pass": true
+    },
+    {
+      "actual": "Incorrect Remote-IP",
+      "case": "verify_remote_ip_mismatch",
+      "expected": "Incorrect Remote-IP",
+      "pass": true
+    },
+    {
+      "actual": "ok",
+      "case": "verify_remote_ip_ignored_no_public",
+      "expected": "ok",
+      "pass": true
+    },
+    {
+      "actual": "Invalid server domain",
+      "case": "verify_order_domain_before_nid",
+      "expected": "Invalid server domain",
+      "pass": true
+    },
+    {
+      "actual": [
+        10,
+        20,
+        15,
+        10,
+        21,
+        30
+      ],
+      "case": "pf_tuning",
+      "expected": [
+        10,
+        20,
+        15,
+        10,
+        21,
+        30
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        6,
+        12,
+        64,
+        10
+      ],
+      "case": "pf_endpoints",
+      "expected": [
+        6,
+        12,
+        64,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34,
+        55
+      ],
+      "case": "pf_backoff",
+      "expected": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34,
+        55
+      ],
+      "pass": true
+    },
+    {
+      "actual": 10,
+      "case": "calc_out_default_21",
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "actual": 15,
+      "case": "calc_out_100",
+      "expected": 15,
+      "pass": true
+    },
+    {
+      "actual": 150,
+      "case": "calc_out_1000",
+      "expected": 150,
+      "pass": true
+    },
+    {
+      "actual": 11,
+      "case": "calc_out_rounding_70",
+      "expected": 11,
+      "pass": true
+    },
+    {
+      "actual": [
+        21,
+        10,
+        11
+      ],
+      "case": "peer_config_default",
+      "expected": [
+        21,
+        10,
+        11
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        100,
+        15,
+        85
+      ],
+      "case": "peer_config_100",
+      "expected": [
+        100,
+        15,
+        85
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        10,
+        10,
+        0
+      ],
+      "case": "peer_config_floor_5",
+      "expected": [
+        10,
+        10,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        21,
+        21,
+        0
+      ],
+      "case": "peer_config_no_incoming",
+      "expected": [
+        21,
+        21,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        30,
+        70
+      ],
+      "case": "peer_config_explicit",
+      "expected": [
+        0,
+        30,
+        70
+      ],
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "case": "ip_limit_default_11_in",
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "case": "ip_limit_small_in_clamped",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "actual": 7,
+      "case": "ip_limit_large_in",
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "actual": 5,
+      "case": "ip_limit_explicit_clamped_half",
+      "expected": 5,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "can_activate_fixed_bypasses_full",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "can_activate_reserved_bypasses_full",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "case": "can_activate_inbound_full",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "can_activate_outbound_free",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        20,
+        1,
+        0,
+        0
+      ],
+      "case": "attempts_needed",
+      "expected": [
+        20,
+        1,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        2,
+        0,
+        0
+      ],
+      "case": "slots_free",
+      "expected": [
+        2,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        1,
+        4
+      ],
+      "case": "counts_active_split",
+      "expected": [
+        1,
+        1,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "case": "counts_fixed_reserved_excluded",
+      "expected": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "actual": false,
+      "case": "is_connected_out_max_positive_always_false",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "is_connected_out_max_zero_true",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        5000,
+        25000,
+        32,
+        1000,
+        300,
+        30
+      ],
+      "case": "resource_thresholds",
+      "expected": [
+        5000,
+        25000,
+        32,
+        1000,
+        300,
+        30
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        250,
+        2000
+      ],
+      "case": "fees_peer",
+      "expected": [
+        1,
+        250,
+        2000
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        200,
+        2000,
+        2000,
+        4000,
+        6000
+      ],
+      "case": "fees_bad_data",
+      "expected": [
+        200,
+        2000,
+        2000,
+        4000,
+        6000
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "ok",
+        "warn",
+        "warn",
+        "drop"
+      ],
+      "case": "disposition_boundaries",
+      "expected": [
+        "ok",
+        "warn",
+        "warn",
+        "drop"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        62,
+        "ok"
+      ],
+      "case": "charge_normalized_by_window",
+      "expected": [
+        62,
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        "ok"
+      ],
+      "case": "charge_trivial_normalizes_zero",
+      "expected": [
+        0,
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        5062,
+        "warn"
+      ],
+      "case": "charge_remote_balance_added_raw",
+      "expected": [
+        5062,
+        "warn"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        "ok"
+      ],
+      "case": "charge_unlimited_bypass",
+      "expected": [
+        0,
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "actual": 1000,
+      "case": "decay_value_at_t0",
+      "expected": 1000,
+      "pass": true
+    },
+    {
+      "actual": 361,
+      "case": "decay_value_after_32s",
+      "expected": 361,
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "case": "decay_reset_after_4_windows",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "case": "warn_drop_flags",
+      "expected": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "case": "warn_once_per_timestamp",
+      "expected": [
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "case": "warn_unlimited_never",
+      "expected": [
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        true
+      ],
+      "case": "gossip_minimum",
+      "expected": [
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        2,
+        4,
+        8,
+        16
+      ],
+      "case": "hr_flags",
+      "expected": [
+        0,
+        2,
+        4,
+        8,
+        16
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        7,
+        9
+      ],
+      "case": "hr_peer_zero_ignored_dedup",
+      "expected": [
+        7,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "actual": null,
+      "case": "hr_relay_suppressed_within_30s",
+      "expected": null,
+      "pass": true
+    },
+    {
+      "actual": [],
+      "case": "hr_relay_at_exactly_30s",
+      "expected": [],
+      "pass": true
+    },
+    {
+      "actual": [],
+      "case": "hr_peer_set_reset_after_relay",
+      "expected": [],
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "hr_should_process_first",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "case": "hr_should_process_suppressed",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "case": "hr_should_process_at_boundary",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "case": "hr_set_flags_change_then_noop",
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        300,
+        30
+      ],
+      "case": "hr_setup_defaults",
+      "expected": [
+        300,
+        30
+      ],
+      "pass": true
+    },
+    {
+      "actual": "throw:HashRouter hold time must be at least 12 seconds",
+      "case": "hr_setup_hold_too_small",
+      "expected": "throw:HashRouter hold time must be at least 12 seconds",
+      "pass": true
+    },
+    {
+      "actual": "throw:HashRouter relay time must be at least 8 seconds",
+      "case": "hr_setup_relay_too_small",
+      "expected": "throw:HashRouter relay time must be at least 8 seconds",
+      "pass": true
+    },
+    {
+      "actual": "throw:HashRouter relay time must be less than or equal to hold time",
+      "case": "hr_setup_relay_over_hold",
+      "expected": "throw:HashRouter relay time must be less than or equal to hold time",
+      "pass": true
+    },
+    {
+      "actual": [
+        20,
+        20
+      ],
+      "case": "hr_setup_relay_equals_hold_ok",
+      "expected": [
+        20,
+        20
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        300,
+        600,
+        10,
+        3600,
+        8,
+        19,
+        20,
+        5,
+        10000
+      ],
+      "case": "rr_constants",
+      "expected": [
+        300,
+        600,
+        10,
+        3600,
+        8,
+        19,
+        20,
+        5,
+        10000
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "case": "squelch_duration_bounds_accepted",
+      "expected": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "case": "squelch_invalid_removes_existing",
+      "expected": [
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "case": "expire_squelch",
+      "expected": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          300,
+          600
+        ],
+        [
+          300,
+          1000
+        ],
+        [
+          300,
+          3600
+        ]
+      ],
+      "case": "squelch_duration_bounds_by_peers",
+      "expected": [
+        [
+          300,
+          600
+        ],
+        [
+          300,
+          1000
+        ],
+        [
+          300,
+          3600
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "case": "slot_counting_thresholds",
+      "expected": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "flood",
+        100
+      ],
+      "case": "tx_relay_disabled_floods",
+      "expected": [
+        "flood",
+        100
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "flood",
+        20
+      ],
+      "case": "tx_relay_at_min_floods",
+      "expected": [
+        "flood",
+        20
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "select",
+        40
+      ],
+      "case": "tx_relay_select_target",
+      "expected": [
+        "select",
+        40
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "flood",
+        25
+      ],
+      "case": "tx_relay_disabled_peers_raise_min",
+      "expected": [
+        "flood",
+        25
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "select",
+        38
+      ],
+      "case": "tx_relay_select_with_disabled",
+      "expected": [
+        "select",
+        38
+      ],
+      "pass": true
+    },
+    {
+      "actual": "0ef503c834f52206a057ea70d4cffbbf1c55ac7242001d916ba063bc189fcfbf",
+      "case": "constants_canonical_sha256_full",
+      "expected": "0ef503c834f52206a057ea70d4cffbbf1c55ac7242001d916ba063bc189fcfbf",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "0ef503c834f52206a057ea70d4cffbbf1c55ac7242001d916ba063bc189fcfbf",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}HARNESS PASS: all 122 cases passed
+
+exit:0
+$ bash scripts/verify-upstream-pin.sh
++ git init /tmp/tmp.nHm76dE9ZN && cd /tmp/tmp.nHm76dE9ZN
++ git remote add origin https://github.com/postfiatorg/postfiatd.git
++ git fetch --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
++ git checkout FETCH_HEAD
++ git rev-parse HEAD
+0085a1ff885d6a446369cf73a4430f75af22be55
+PIN VERIFIED: HEAD == 0085a1ff885d6a446369cf73a4430f75af22be55
++ grep -n supportedProtocolList src/xrpld/overlay/detail/ProtocolVersion.cpp
+40:constexpr ProtocolVersion const supportedProtocolList[]
+47:// This ugly construct ensures that supportedProtocolList is sorted in strictly
+53:            std::begin(supportedProtocolList), std::end(supportedProtocolList));
+65:                if (supportedProtocolList[i] >= supportedProtocolList[i + 1])
+143:        std::begin(supportedProtocolList),
+144:        std::end(supportedProtocolList),
+163:        for (auto const& v : supportedProtocolList)
+179:    return std::end(supportedProtocolList) !=
+181:               std::begin(supportedProtocolList),
+182:               std::end(supportedProtocolList),
++ grep -n verifyHandshake src/xrpld/overlay/detail/Handshake.cpp
+227:verifyHandshake(
++ grep -n makeSharedValue src/xrpld/overlay/detail/Handshake.cpp
+146:makeSharedValue(stream_type& ssl, beast::Journal journal)
++ grep -n can_activate src/xrpld/peerfinder/detail/Counts.h
+70:    can_activate(Slot const& s) const
+75:            "ripple::PeerFinder::Counts::can_activate : valid input state");
++ grep -n calcOutPeers src/xrpld/peerfinder/detail/PeerfinderConfig.cpp
+28:    , outPeers(calcOutPeers())
+38:Config::calcOutPeers() const
+100:        config.outPeers = config.calcOutPeers();
++ grep -n feeInvalidSignature src/libxrpl/resource/Fees.cpp
+28:Charge const feeInvalidSignature(2000, "invalid signature");
++ grep -n dropThreshold include/xrpl/resource/detail/Tuning.h
+35:    dropThreshold = 25000
++ grep -n shouldRelay src/xrpld/app/misc/HashRouter.cpp
+123:HashRouter::shouldRelay(uint256 const& key)
+130:    if (!s.shouldRelay(suppressionMap_.clock().now(), setup_.relayTime))
++ grep -n MIN_UNSQUELCH_EXPIRE src/xrpld/overlay/ReduceRelayCommon.h
+34:// rand{MIN_UNSQUELCH_EXPIRE, max_squelch},
+38:static constexpr auto MIN_UNSQUELCH_EXPIRE = std::chrono::seconds{300};
++ grep -n addSquelch src/xrpld/overlay/Squelch.h
+54:    addSquelch(
+80:Squelch<clock_type>::addSquelch(
+UPSTREAM PIN CHECK PASS
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+exit:0
+$ tamper detection: printf X >> REPORT.md (copy) && sha256sum -c MANIFEST.sha256
+REPORT.md: FAILED
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+exit:1 (nonzero expected: tamper detected)
+CLEAN CLONE PASS (local staged copy; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
